@@ -1,0 +1,2846 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO Audit Report - Creativism Digital Marketing Agency</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1E3A5F;
+            --secondary: #3D6BA8;
+            --accent: #4ECDC4;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --bg-primary: #F8FAFC;
+            --bg-secondary: #FFFFFF;
+            --text-primary: #1E293B;
+            --text-secondary: #64748B;
+            --border-color: #E2E8F0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --primary: #3D6BA8;
+            --secondary: #4ECDC4;
+            --bg-primary: #0F172A;
+            --bg-secondary: #1E293B;
+            --text-primary: #F1F5F9;
+            --text-secondary: #94A3B8;
+            --border-color: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 30px 40px;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.3; }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-section h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .logo-section p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .upload-btn {
+            background: var(--accent);
+            color: var(--primary);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(78, 205, 196, 0.4);
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            background: var(--bg-secondary);
+            padding: 10px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .nav-tab {
+            padding: 12px 24px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .nav-tab:hover {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title .icon {
+            font-size: 1.5rem;
+        }
+
+        /* Metric Cards */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .metric-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--accent);
+            transition: var(--transition);
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .metric-card.critical {
+            border-left-color: var(--danger);
+        }
+
+        .metric-card.warning {
+            border-left-color: var(--warning);
+        }
+
+        .metric-card.success {
+            border-left-color: var(--success);
+        }
+
+        .metric-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+
+        .metric-change {
+            font-size: 0.875rem;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .metric-change.positive {
+            color: var(--success);
+        }
+
+        .metric-change.negative {
+            color: var(--danger);
+        }
+
+        /* Score Circle */
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            position: relative;
+            background: conic-gradient(var(--accent) var(--score-percent), var(--border-color) var(--score-percent));
+        }
+
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+        }
+
+        .score-value {
+            position: relative;
+            z-index: 1;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .score-label {
+            position: relative;
+            z-index: 1;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        /* Charts Container */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            border-radius: var(--radius);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            user-select: none;
+            position: sticky;
+            top: 0;
+        }
+
+        th:hover {
+            background: var(--secondary);
+        }
+
+        th .sort-icon {
+            margin-left: 5px;
+            opacity: 0.5;
+        }
+
+        th.sorted .sort-icon {
+            opacity: 1;
+        }
+
+        tr:hover {
+            background: var(--bg-primary);
+        }
+
+        .score-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .score-badge.good {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+        }
+
+        .score-badge.warning {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+        }
+
+        .score-badge.critical {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-group label {
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        select, input[type="text"], input[type="number"] {
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.2);
+        }
+
+        /* Priority Matrix */
+        .priority-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .priority-card {
+            border-radius: var(--radius);
+            padding: 20px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+        .priority-card.critical {
+            border-top: 4px solid var(--danger);
+        }
+
+        .priority-card.high {
+            border-top: 4px solid var(--warning);
+        }
+
+        .priority-card.medium {
+            border-top: 4px solid var(--secondary);
+        }
+
+        .priority-card.low {
+            border-top: 4px solid var(--success);
+        }
+
+        .priority-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .priority-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .priority-count {
+            background: var(--bg-primary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .priority-list {
+            list-style: none;
+        }
+
+        .priority-item {
+            padding: 12px;
+            margin-bottom: 8px;
+            background: var(--bg-primary);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .priority-item:hover {
+            transform: translateX(5px);
+        }
+
+        .priority-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .priority-item.completed {
+            opacity: 0.6;
+            text-decoration: line-through;
+        }
+
+        /* Section Tabs */
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Export Buttons */
+        .export-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .export-btn {
+            padding: 10px 20px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .export-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Comparison Mode */
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .comparison-select {
+            margin-bottom: 20px;
+        }
+
+        /* Issue Details */
+        .issue-details {
+            background: var(--bg-primary);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        .issue-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+
+        .issue-tag.technical {
+            background: rgba(61, 107, 168, 0.15);
+            color: var(--secondary);
+        }
+
+        .issue-tag.content {
+            background: rgba(78, 205, 196, 0.15);
+            color: #2A9D8F;
+        }
+
+        .issue-tag.performance {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+        }
+
+        /* Recommendations */
+        .recommendation-card {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .recommendation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .recommendation-title {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .recommendation-impact {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .recommendation-impact.high {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+        }
+
+        .recommendation-impact.medium {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+        }
+
+        .recommendation-impact.low {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .footer-brand {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .footer-timestamp {
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+
+        /* Print Styles */
+        @media print {
+            .header-controls, .nav-tabs, .filters, .export-buttons, .theme-toggle, .upload-btn {
+                display: none !important;
+            }
+
+            .card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+
+            .section {
+                display: block !important;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-container {
+                grid-template-columns: 1fr;
+            }
+
+            .metric-value {
+                font-size: 2rem;
+            }
+        }
+
+        /* Loading State */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            color: var(--text-secondary);
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--border-color);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 15px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Expandable Row */
+        .expandable-content {
+            display: none;
+            background: var(--bg-primary);
+            padding: 20px;
+        }
+
+        .expandable-content.show {
+            display: table-row;
+        }
+
+        .expand-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .expand-btn:hover {
+            color: var(--primary);
+        }
+
+        .expand-btn.expanded {
+            transform: rotate(180deg);
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+            cursor: help;
+        }
+
+        .tooltip::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 100;
+        }
+
+        .tooltip:hover::after {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--secondary));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        /* URL Truncate */
+        .url-cell {
+            max-width: 300px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .url-cell a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        .url-cell a:hover {
+            text-decoration: underline;
+        }
+
+        /* Score breakdown mini */
+        .score-breakdown {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .score-breakdown-item {
+            text-align: center;
+            padding: 10px;
+            background: var(--bg-primary);
+            border-radius: 8px;
+        }
+
+        .score-breakdown-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .score-breakdown-label {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        /* No data state */
+        .no-data {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .no-data-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        /* Sticky header for table */
+        .table-wrapper {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <h1>🔍 SEO Audit Report</h1>
+                    <p>Creativism Digital Marketing Agency - Jagonya Digital Marketing</p>
+                </div>
+                <div class="header-controls">
+                    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode">🌙</button>
+                    <label class="upload-btn">
+                        📁 Upload CSV
+                        <input type="file" id="csvUpload" accept=".csv" style="display: none;" onchange="handleFileUpload(event)">
+                    </label>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('executive')">📊 Executive Summary</button>
+            <button class="nav-tab" onclick="showSection('technical')">⚙️ Technical SEO</button>
+            <button class="nav-tab" onclick="showSection('onpage')">📝 On-Page SEO</button>
+            <button class="nav-tab" onclick="showSection('images')">🖼️ Image Optimization</button>
+            <button class="nav-tab" onclick="showSection('performance')">📈 Performance</button>
+            <button class="nav-tab" onclick="showSection('actions')">✅ Action Items</button>
+            <button class="nav-tab" onclick="showSection('pages')">📋 All Pages</button>
+            <button class="nav-tab" onclick="showSection('compare')">🔄 Compare</button>
+        </nav>
+
+        <!-- Executive Summary Section -->
+        <section id="executive" class="section active">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title"><span class="icon">📊</span> Executive Summary</h2>
+                    <div class="export-buttons">
+                        <button class="export-btn" onclick="exportToPDF('executive')">📄 Export PDF</button>
+                        <button class="export-btn" onclick="window.print()">🖨️ Print</button>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 200px 1fr; gap: 30px; align-items: center;">
+                    <div>
+                        <div class="score-circle" id="overallScoreCircle" style="--score-percent: 0%;">
+                            <span class="score-value" id="overallScore">--</span>
+                            <span class="score-label">Overall Score</span>
+                        </div>
+                        <div class="score-breakdown" id="scoreBreakdown">
+                            <div class="score-breakdown-item">
+                                <div class="score-breakdown-value" id="technicalScore">--</div>
+                                <div class="score-breakdown-label">Technical</div>
+                            </div>
+                            <div class="score-breakdown-item">
+                                <div class="score-breakdown-value" id="contentScore">--</div>
+                                <div class="score-breakdown-label">Content</div>
+                            </div>
+                            <div class="score-breakdown-item">
+                                <div class="score-breakdown-value" id="perfScore">--</div>
+                                <div class="score-breakdown-label">Performance</div>
+                            </div>
+                            <div class="score-breakdown-item">
+                                <div class="score-breakdown-value" id="optScore">--</div>
+                                <div class="score-breakdown-label">Optimization</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-label">Total Pages Analyzed</div>
+                            <div class="metric-value" id="totalPages">--</div>
+                        </div>
+                        <div class="metric-card success">
+                            <div class="metric-label">Total Impressions</div>
+                            <div class="metric-value" id="totalImpressions">--</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Total Clicks</div>
+                            <div class="metric-value" id="totalClicks">--</div>
+                        </div>
+                        <div class="metric-card warning">
+                            <div class="metric-label">Average CTR</div>
+                            <div class="metric-value" id="avgCTR">--</div>
+                        </div>
+                        <div class="metric-card critical">
+                            <div class="metric-label">Critical Issues</div>
+                            <div class="metric-value" id="criticalIssues">--</div>
+                        </div>
+                        <div class="metric-card success">
+                            <div class="metric-label">Quick Wins</div>
+                            <div class="metric-value" id="quickWins">--</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Insights -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title"><span class="icon">💡</span> Key Insights & Recommendations</h2>
+                </div>
+                <div id="keyInsights">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <span>Loading insights...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical SEO Section -->
+        <section id="technical" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title"><span class="icon">⚙️</span> Technical SEO Analysis</h2>
+                    <div class="export-buttons">
+                        <button class="export-btn" onclick="exportToPDF('technical')">📄 Export PDF</button>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="card">
+                        <h3 style="margin-bottom: 15px;">Indexability Status</h3>
+                        <div class="chart-container">
+                            <canvas id="indexabilityChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 style="margin-bottom: 15px;">Sitemap Coverage</h3>
+                        <div class="chart-container">
+                            <canvas id="sitemapChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metrics-grid" style="margin-top: 20px;">
+                    <div class="metric-card">
+                        <div class="metric-label">Pages with Multiple H1s</div>
+                        <div class="metric-value" id="multipleH1s">--</div>
+                    </div>
+                    <div class="metric-card warning">
+                        <div class="metric-label">Pages Missing H1</div>
+                        <div class="metric-value" id="missingH1s">--</div>
+                    </div>
+                    <div class="metric-card critical">
+                        <div class="metric-label">Canonical Issues</div>
+                        <div class="metric-value" id="canonicalIssues">--</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Avg Page Speed Score</div>
+                        <div class="metric-value" id="avgPageSpeed">--</div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <h3 style="margin-bottom: 15px;">Page Speed Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="pageSpeedChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- On-Page SEO Section -->
+        <section id="onpage" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title"><span class="icon">📝</span> On-Page SEO Analysis</h2>
+                    <div class="export-buttons">
+                        <button class="export-btn" onclick="exportToPDF('onpage')">📄 Export PDF</button>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="card">
+                        <h3 style="margin-bottom: 15px;">Title Tag Analysis</h3>
+                        <div class="chart-container">
+                            <canvas id="titleChart"></canvas>
+                        </div>
+                        <div id="titleIssues" style="margin-top: 15px;"></div>
+                    </div>
+                    <div class="card">
+                        <h3 style="margin-bottom: 15px;">Meta Description Analysis</h3>
+                        <div class="chart-container">
+                            <canvas id="metaChart"></canvas>
+                        </div>
+                        <div id="metaIssues" style="margin-top: 15px;"></div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <h3 style="margin-bottom: 15px;">Content Analysis - Word Count Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="wordCountChart"></canvas>
+                    </div>
+                    <div class="metrics-grid" style="margin-top: 20px;">
+                        <div class="metric-card critical">
+                            <div class="metric-label">Thin Content (< 300 words)</div>
+                            <div class="metric-value" id="thinContent">--</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Average Word Count</div>
+                            <div class="metric-value" id="avgWordCount">--</div>
+                        </div>
+                        <div class="metric-card warning">
+                            <div class="metric-label">Low Text/HTML Ratio</div>
+                            <div class="metric-value" id="lowTextRatio">--</div>
+                        </div>
+                        <div class="metric-card success">
+                            <div class="metric-label">Good Content (> 1000 words)</div>
+                            <div class="metric-value" id="goodContent">--</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Image Optimization Section -->
+        <section id="images" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title"><span class="icon">🖼️</span> Image Optimization Analysis</h2>
+                    <div class="export-buttons">
+                        <button class="export-btn" onclick="exportToPDF('images')">📄 Export PDF</button>
+                    </div>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card critical">
+                        <div class="metric-label">Total Images Without Alt Text</div>
+                        <div class="metric-value" id="totalMissingAlt">--</div>
+                    </div>
+                    <div class="metric-card warning">
+                        <div class="metric-label">Pages with Missing Alt</div>
+                        <div class="metric-value" id="pagesWithMissingAlt">--</div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <h3 style="margin-bottom: 15px;">Pages with Most Missing Alt Texts</h3>
+                    <div class="table-container">
+                        <table id="missingAltTable">
+                            <thead>
+                                <tr>
+                                    <th>URL</th>
+                                    <th>Missing Alt Texts</th>
+                                    <th>Impact</th>
+                                </tr>
+                            </thead>
+                            <tbody id="missingAltBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <h3 style="margin-bottom: 15px;">📌 Image Optimization Recommendations</h3>
+                    <div id="imageRecommendations"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Performance Metrics Section -->
+        <section id="performance" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title"><span class="icon">📈</span> Performance Metrics</h2>
+                    <div class="export-buttons">
+                        <button class="export-btn" onclick="exportToPDF('performance')">📄 Export PDF</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 15px;">🏆 Top Performing Pages (by Clicks)</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>URL</th>
+                                    <th>Clicks</th>
+                                    <th>Impressions</th>
+                                    <th>CTR</th>
+                                    <th>Avg Position</th>
+                                </tr>
+                            </thead>
+                            <tbody id="topPagesBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <h3 style="margin-bottom: 15px;">⚠️ Underperforming Pages (High Impressions, Low CTR)</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>URL</th>
+                                    <th>Impressions</th>
+                                    <th>CTR</th>
+                                    <th>Potential Issue</th>
+                                </tr>
+                            </thead>
+                            <tbody id="underperformingBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="charts-grid" style="margin-top: 20px;">
+                    <div class="card">
+                        <h3 style="margin-bottom: 15px;">Position Distribution</h3>
+                        <div class="chart-container">
+                            <canvas id="positionChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 style="margin-bottom: 15px;">Opportunities Matrix</h3>
+                        <div class="chart-container">
+                            <canvas id="opportunityChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Action Items Section -->
+        <section id="actions" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title"><span class="icon">✅</span> Prioritized Action Items</h2>
+                    <div class="export-buttons">
+                        <button class="export-btn" onclick="exportToPDF('actions')">📄 Export PDF</button>
+                        <button class="export-btn" onclick="saveProgress()">💾 Save Progress</button>
+                    </div>
+                </div>
+
+                <div class="priority-grid" id="priorityGrid">
+                    <!-- Priority cards will be generated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- All Pages Section -->
+        <section id="pages" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title"><span class="icon">📋</span> Page-by-Page Detailed Report</h2>
+                    <div class="export-buttons">
+                        <button class="export-btn" onclick="exportToPDF('pages')">📄 Export PDF</button>
+                        <button class="export-btn" onclick="exportToCSV()">📊 Export CSV</button>
+                    </div>
+                </div>
+
+                <div class="filters">
+                    <div class="filter-group">
+                        <label>Score Range:</label>
+                        <select id="scoreFilter" onchange="filterPages()">
+                            <option value="all">All Scores</option>
+                            <option value="critical">Critical (< 50)</option>
+                            <option value="warning">Warning (50-75)</option>
+                            <option value="good">Good (> 75)</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Search:</label>
+                        <input type="text" id="searchFilter" placeholder="Search URL..." oninput="filterPages()">
+                    </div>
+                    <div class="filter-group">
+                        <label>Indexability:</label>
+                        <select id="indexFilter" onchange="filterPages()">
+                            <option value="all">All</option>
+                            <option value="indexable">Indexable</option>
+                            <option value="non-indexable">Non-Indexable</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-container table-wrapper">
+                    <table id="pagesTable">
+                        <thead>
+                            <tr>
+                                <th onclick="sortTable('url')">URL <span class="sort-icon">↕</span></th>
+                                <th onclick="sortTable('score')">Score <span class="sort-icon">↕</span></th>
+                                <th onclick="sortTable('pageSpeed')">Speed <span class="sort-icon">↕</span></th>
+                                <th onclick="sortTable('wordCount')">Words <span class="sort-icon">↕</span></th>
+                                <th onclick="sortTable('clicks')">Clicks <span class="sort-icon">↕</span></th>
+                                <th onclick="sortTable('impressions')">Impressions <span class="sort-icon">↕</span></th>
+                                <th>Issues</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pagesBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="pagination" style="margin-top: 20px; display: flex; justify-content: center; gap: 10px;"></div>
+            </div>
+        </section>
+
+        <!-- Comparison Section -->
+        <section id="compare" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title"><span class="icon">🔄</span> Page Comparison</h2>
+                </div>
+
+                <div class="filters comparison-select">
+                    <div class="filter-group">
+                        <label>Page 1:</label>
+                        <select id="comparePage1" onchange="updateComparison()">
+                            <option value="">Select a page...</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Page 2:</label>
+                        <select id="comparePage2" onchange="updateComparison()">
+                            <option value="">Select a page...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="comparison-container" id="comparisonContainer">
+                    <div class="card" id="compare1">
+                        <div class="no-data">
+                            <div class="no-data-icon">📄</div>
+                            <p>Select a page to compare</p>
+                        </div>
+                    </div>
+                    <div class="card" id="compare2">
+                        <div class="no-data">
+                            <div class="no-data-icon">📄</div>
+                            <p>Select a page to compare</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Generated by <span class="footer-brand">Creativism SEO Audit Tool</span></p>
+            <p>Creativism Digital Marketing Agency | <a href="https://creativism.id" target="_blank" style="color: var(--accent);">creativism.id</a></p>
+            <p class="footer-timestamp" id="timestamp"></p>
+        </footer>
+    </div>
+
+    <script>
+        // ============================================
+        // SAMPLE DATA (Fallback if no CSV uploaded)
+        // ============================================
+        const sampleData = [
+            {
+                url: "https://creativism.id/",
+                score: 85,
+                pageTitle: "Creativism - Jagonya Digital Marketing Agency Yogyakarta",
+                metaDescription: "Creativism adalah AI-Powered Digital Marketing Agency berbasis di Yogyakarta. Jasa SEO, Social Media, dan Web Development terbaik.",
+                canonicalUrl: "https://creativism.id/",
+                pageSpeedScore: 78,
+                imagesWithoutAlt: 2,
+                indexability: "Indexable",
+                numberOfH1s: 1,
+                includedInSitemap: "Yes",
+                wordCount: 1250,
+                textToHtmlRatio: 15.5,
+                googleStatus: "Indexed",
+                lastGoogleCrawl: "2024-01-15",
+                gscImpressions: 15000,
+                gscAvgPosition: 8.5,
+                gscCTR: 3.2,
+                gscClicks: 480
+            },
+            {
+                url: "https://creativism.id/jasa-seo/",
+                score: 72,
+                pageTitle: "Jasa SEO Profesional - Creativism",
+                metaDescription: "Tingkatkan visibilitas website Anda dengan jasa SEO profesional dari Creativism. Hasil terukur dan strategi berbasis data.",
+                canonicalUrl: "https://creativism.id/jasa-seo/",
+                pageSpeedScore: 65,
+                imagesWithoutAlt: 5,
+                indexability: "Indexable",
+                numberOfH1s: 1,
+                includedInSitemap: "Yes",
+                wordCount: 2100,
+                textToHtmlRatio: 18.2,
+                googleStatus: "Indexed",
+                lastGoogleCrawl: "2024-01-14",
+                gscImpressions: 8500,
+                gscAvgPosition: 12.3,
+                gscCTR: 2.1,
+                gscClicks: 178
+            },
+            {
+                url: "https://creativism.id/jasa-social-media/",
+                score: 68,
+                pageTitle: "Social Media Marketing",
+                metaDescription: "Kelola sosial media bisnis Anda",
+                canonicalUrl: "https://creativism.id/jasa-social-media/",
+                pageSpeedScore: 72,
+                imagesWithoutAlt: 8,
+                indexability: "Indexable",
+                numberOfH1s: 2,
+                includedInSitemap: "Yes",
+                wordCount: 850,
+                textToHtmlRatio: 12.1,
+                googleStatus: "Indexed",
+                lastGoogleCrawl: "2024-01-10",
+                gscImpressions: 5200,
+                gscAvgPosition: 18.7,
+                gscCTR: 1.5,
+                gscClicks: 78
+            },
+            {
+                url: "https://creativism.id/blog/",
+                score: 45,
+                pageTitle: "Blog",
+                metaDescription: "",
+                canonicalUrl: "https://creativism.id/blog/",
+                pageSpeedScore: 55,
+                imagesWithoutAlt: 15,
+                indexability: "Indexable",
+                numberOfH1s: 0,
+                includedInSitemap: "Yes",
+                wordCount: 150,
+                textToHtmlRatio: 5.2,
+                googleStatus: "Indexed",
+                lastGoogleCrawl: "2024-01-08",
+                gscImpressions: 12000,
+                gscAvgPosition: 25.4,
+                gscCTR: 0.8,
+                gscClicks: 96
+            },
+            {
+                url: "https://creativism.id/portfolio/",
+                score: 58,
+                pageTitle: "Portfolio Creativism - Hasil Kerja Digital Marketing Agency Terbaik di Yogyakarta Indonesia",
+                metaDescription: "Lihat portfolio dan hasil kerja Creativism Digital Marketing Agency. Berbagai proyek SEO, social media, dan web development yang sukses meningkatkan bisnis klien.",
+                canonicalUrl: "https://creativism.id/portfolio/",
+                pageSpeedScore: 48,
+                imagesWithoutAlt: 22,
+                indexability: "Indexable",
+                numberOfH1s: 1,
+                includedInSitemap: "Yes",
+                wordCount: 320,
+                textToHtmlRatio: 8.5,
+                googleStatus: "Indexed",
+                lastGoogleCrawl: "2024-01-12",
+                gscImpressions: 3200,
+                gscAvgPosition: 22.1,
+                gscCTR: 1.2,
+                gscClicks: 38
+            },
+            {
+                url: "https://creativism.id/kontak/",
+                score: 78,
+                pageTitle: "Hubungi Kami - Creativism Digital Marketing",
+                metaDescription: "Hubungi tim Creativism untuk konsultasi digital marketing gratis. Kami siap membantu mengembangkan bisnis Anda secara online.",
+                canonicalUrl: "https://creativism.id/kontak/",
+                pageSpeedScore: 82,
+                imagesWithoutAlt: 0,
+                indexability: "Indexable",
+                numberOfH1s: 1,
+                includedInSitemap: "Yes",
+                wordCount: 450,
+                textToHtmlRatio: 22.3,
+                googleStatus: "Indexed",
+                lastGoogleCrawl: "2024-01-15",
+                gscImpressions: 2100,
+                gscAvgPosition: 15.2,
+                gscCTR: 4.5,
+                gscClicks: 94
+            },
+            {
+                url: "https://creativism.id/tentang-kami/",
+                score: 82,
+                pageTitle: "Tentang Creativism - AI-Powered Digital Marketing Agency",
+                metaDescription: "Creativism adalah agency digital marketing berbasis AI di Yogyakarta dengan 30+ tools AI dan 118+ Zapier automations untuk hasil maksimal.",
+                canonicalUrl: "https://creativism.id/tentang-kami/",
+                pageSpeedScore: 75,
+                imagesWithoutAlt: 3,
+                indexability: "Indexable",
+                numberOfH1s: 1,
+                includedInSitemap: "Yes",
+                wordCount: 1800,
+                textToHtmlRatio: 20.1,
+                googleStatus: "Indexed",
+                lastGoogleCrawl: "2024-01-14",
+                gscImpressions: 4500,
+                gscAvgPosition: 10.8,
+                gscCTR: 2.8,
+                gscClicks: 126
+            },
+            {
+                url: "https://creativism.id/jasa-web-development/",
+                score: 62,
+                pageTitle: "Jasa Pembuatan Website",
+                metaDescription: "Buat website profesional untuk bisnis Anda. Tim developer berpengalaman siap membantu.",
+                canonicalUrl: "",
+                pageSpeedScore: 58,
+                imagesWithoutAlt: 12,
+                indexability: "Indexable",
+                numberOfH1s: 1,
+                includedInSitemap: "No",
+                wordCount: 680,
+                textToHtmlRatio: 10.5,
+                googleStatus: "Indexed",
+                lastGoogleCrawl: "2024-01-05",
+                gscImpressions: 6800,
+                gscAvgPosition: 20.5,
+                gscCTR: 1.1,
+                gscClicks: 75
+            },
+            {
+                url: "https://creativism.id/blog/tips-seo-2024/",
+                score: 88,
+                pageTitle: "10 Tips SEO Terbaik 2024 untuk Meningkatkan Ranking Website",
+                metaDescription: "Pelajari tips SEO terbaru 2024 untuk meningkatkan ranking website Anda di Google. Strategi on-page dan off-page yang terbukti efektif.",
+                canonicalUrl: "https://creativism.id/blog/tips-seo-2024/",
+                pageSpeedScore: 85,
+                imagesWithoutAlt: 1,
+                indexability: "Indexable",
+                numberOfH1s: 1,
+                includedInSitemap: "Yes",
+                wordCount: 3200,
+                textToHtmlRatio: 25.8,
+                googleStatus: "Indexed",
+                lastGoogleCrawl: "2024-01-15",
+                gscImpressions: 25000,
+                gscAvgPosition: 5.2,
+                gscCTR: 5.8,
+                gscClicks: 1450
+            },
+            {
+                url: "https://creativism.id/pricing/",
+                score: 42,
+                pageTitle: "Harga",
+                metaDescription: "Lihat harga jasa kami",
+                canonicalUrl: "https://creativism.id/pricing/",
+                pageSpeedScore: 45,
+                imagesWithoutAlt: 0,
+                indexability: "Non-Indexable",
+                numberOfH1s: 0,
+                includedInSitemap: "No",
+                wordCount: 180,
+                textToHtmlRatio: 4.2,
+                googleStatus: "Not Indexed",
+                lastGoogleCrawl: "",
+                gscImpressions: 0,
+                gscAvgPosition: 0,
+                gscCTR: 0,
+                gscClicks: 0
+            }
+        ];
+
+        // ============================================
+        // GLOBAL STATE
+        // ============================================
+        let currentData = [...sampleData];
+        let sortColumn = 'score';
+        let sortDirection = 'desc';
+        let currentPage = 1;
+        const itemsPerPage = 20;
+        let charts = {};
+        let actionItems = [];
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeReport();
+            setTimestamp();
+            loadSavedProgress();
+        });
+
+        function initializeReport() {
+            calculateMetrics();
+            renderExecutiveSummary();
+            renderTechnicalSEO();
+            renderOnPageSEO();
+            renderImageOptimization();
+            renderPerformanceMetrics();
+            renderActionItems();
+            renderPagesTable();
+            populateComparisonSelects();
+        }
+
+        function setTimestamp() {
+            const now = new Date();
+            const options = {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                timeZoneName: 'short'
+            };
+            document.getElementById('timestamp').textContent =
+                `Report generated on: ${now.toLocaleDateString('id-ID', options)}`;
+        }
+
+        // ============================================
+        // CSV PARSING
+        // ============================================
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const csvData = e.target.result;
+                parseCSV(csvData);
+            };
+            reader.readAsText(file);
+        }
+
+        function parseCSV(csvText) {
+            const lines = csvText.split('\n');
+            const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+
+            const headerMap = {
+                'url': 'url',
+                'score': 'score',
+                'page title': 'pageTitle',
+                'meta description': 'metaDescription',
+                'canonical url': 'canonicalUrl',
+                'page speed score': 'pageSpeedScore',
+                'images without alt texts': 'imagesWithoutAlt',
+                'indexability': 'indexability',
+                'number of h1s': 'numberOfH1s',
+                'included in sitemap': 'includedInSitemap',
+                'word count': 'wordCount',
+                'text to html ratio': 'textToHtmlRatio',
+                'google status': 'googleStatus',
+                'last google crawl': 'lastGoogleCrawl',
+                'gsc impressions': 'gscImpressions',
+                'gsc avg. position': 'gscAvgPosition',
+                'gsc ctr': 'gscCTR',
+                'gsc clicks': 'gscClicks'
+            };
+
+            currentData = [];
+
+            for (let i = 1; i < lines.length; i++) {
+                if (!lines[i].trim()) continue;
+
+                const values = parseCSVLine(lines[i]);
+                const row = {};
+
+                headers.forEach((header, index) => {
+                    const key = headerMap[header] || header;
+                    let value = values[index] || '';
+
+                    // Convert numeric fields
+                    if (['score', 'pageSpeedScore', 'imagesWithoutAlt', 'numberOfH1s',
+                         'wordCount', 'gscImpressions', 'gscClicks'].includes(key)) {
+                        value = parseInt(value) || 0;
+                    } else if (['textToHtmlRatio', 'gscAvgPosition', 'gscCTR'].includes(key)) {
+                        value = parseFloat(value) || 0;
+                    }
+
+                    row[key] = value;
+                });
+
+                if (row.url) {
+                    currentData.push(row);
+                }
+            }
+
+            initializeReport();
+            alert(`Successfully loaded ${currentData.length} pages from CSV!`);
+        }
+
+        function parseCSVLine(line) {
+            const result = [];
+            let current = '';
+            let inQuotes = false;
+
+            for (let i = 0; i < line.length; i++) {
+                const char = line[i];
+
+                if (char === '"') {
+                    inQuotes = !inQuotes;
+                } else if (char === ',' && !inQuotes) {
+                    result.push(current.trim());
+                    current = '';
+                } else {
+                    current += char;
+                }
+            }
+            result.push(current.trim());
+
+            return result;
+        }
+
+        // ============================================
+        // SCORING ALGORITHM
+        // ============================================
+        function calculateCustomScore(page) {
+            // Technical Score (25%)
+            let technicalScore = 0;
+            if (page.indexability === 'Indexable') technicalScore += 30;
+            if (page.canonicalUrl && page.canonicalUrl === page.url) technicalScore += 25;
+            if (page.includedInSitemap === 'Yes') technicalScore += 25;
+            if (page.numberOfH1s === 1) technicalScore += 20;
+            else if (page.numberOfH1s > 1) technicalScore += 10;
+
+            // Content Score (25%)
+            let contentScore = 0;
+            if (page.wordCount >= 1000) contentScore += 35;
+            else if (page.wordCount >= 500) contentScore += 25;
+            else if (page.wordCount >= 300) contentScore += 15;
+
+            if (page.textToHtmlRatio >= 15) contentScore += 35;
+            else if (page.textToHtmlRatio >= 10) contentScore += 25;
+            else if (page.textToHtmlRatio >= 5) contentScore += 15;
+
+            const metaLen = (page.metaDescription || '').length;
+            if (metaLen >= 120 && metaLen <= 160) contentScore += 30;
+            else if (metaLen > 0) contentScore += 15;
+
+            // Performance Score (25%)
+            let performanceScore = 0;
+            if (page.pageSpeedScore >= 80) performanceScore += 40;
+            else if (page.pageSpeedScore >= 60) performanceScore += 25;
+            else if (page.pageSpeedScore >= 40) performanceScore += 15;
+
+            if (page.gscCTR >= 3) performanceScore += 30;
+            else if (page.gscCTR >= 1.5) performanceScore += 20;
+            else if (page.gscCTR > 0) performanceScore += 10;
+
+            if (page.gscAvgPosition <= 10) performanceScore += 30;
+            else if (page.gscAvgPosition <= 20) performanceScore += 20;
+            else if (page.gscAvgPosition <= 30) performanceScore += 10;
+
+            // Optimization Score (25%)
+            let optimizationScore = 0;
+            const titleLen = (page.pageTitle || '').length;
+            if (titleLen >= 30 && titleLen <= 60) optimizationScore += 40;
+            else if (titleLen > 0 && titleLen < 30) optimizationScore += 20;
+            else if (titleLen > 60) optimizationScore += 25;
+
+            if (page.imagesWithoutAlt === 0) optimizationScore += 35;
+            else if (page.imagesWithoutAlt <= 3) optimizationScore += 20;
+            else if (page.imagesWithoutAlt <= 5) optimizationScore += 10;
+
+            if (page.googleStatus === 'Indexed') optimizationScore += 25;
+
+            return {
+                total: Math.round((technicalScore * 0.25) + (contentScore * 0.25) +
+                                  (performanceScore * 0.25) + (optimizationScore * 0.25)),
+                technical: technicalScore,
+                content: contentScore,
+                performance: performanceScore,
+                optimization: optimizationScore
+            };
+        }
+
+        // ============================================
+        // METRICS CALCULATION
+        // ============================================
+        function calculateMetrics() {
+            const metrics = {
+                totalPages: currentData.length,
+                totalImpressions: 0,
+                totalClicks: 0,
+                criticalIssues: 0,
+                quickWins: 0,
+                avgScore: 0,
+                avgPageSpeed: 0,
+                avgCTR: 0,
+                scores: { technical: 0, content: 0, performance: 0, optimization: 0 }
+            };
+
+            currentData.forEach(page => {
+                const scores = calculateCustomScore(page);
+                page.customScore = scores;
+
+                metrics.totalImpressions += page.gscImpressions || 0;
+                metrics.totalClicks += page.gscClicks || 0;
+                metrics.avgScore += page.score || 0;
+                metrics.avgPageSpeed += page.pageSpeedScore || 0;
+
+                if (page.score < 50) metrics.criticalIssues++;
+
+                // Quick wins: high impressions but low CTR or position > 10
+                if (page.gscImpressions > 1000 && (page.gscCTR < 2 || page.gscAvgPosition > 10)) {
+                    metrics.quickWins++;
+                }
+
+                metrics.scores.technical += scores.technical;
+                metrics.scores.content += scores.content;
+                metrics.scores.performance += scores.performance;
+                metrics.scores.optimization += scores.optimization;
+            });
+
+            if (metrics.totalPages > 0) {
+                metrics.avgScore = Math.round(metrics.avgScore / metrics.totalPages);
+                metrics.avgPageSpeed = Math.round(metrics.avgPageSpeed / metrics.totalPages);
+                metrics.avgCTR = metrics.totalImpressions > 0
+                    ? ((metrics.totalClicks / metrics.totalImpressions) * 100).toFixed(2)
+                    : 0;
+                metrics.scores.technical = Math.round(metrics.scores.technical / metrics.totalPages);
+                metrics.scores.content = Math.round(metrics.scores.content / metrics.totalPages);
+                metrics.scores.performance = Math.round(metrics.scores.performance / metrics.totalPages);
+                metrics.scores.optimization = Math.round(metrics.scores.optimization / metrics.totalPages);
+            }
+
+            return metrics;
+        }
+
+        // ============================================
+        // RENDER FUNCTIONS
+        // ============================================
+        function renderExecutiveSummary() {
+            const metrics = calculateMetrics();
+
+            document.getElementById('overallScore').textContent = metrics.avgScore;
+            document.getElementById('overallScoreCircle').style.setProperty('--score-percent', `${metrics.avgScore}%`);
+            document.getElementById('totalPages').textContent = metrics.totalPages;
+            document.getElementById('totalImpressions').textContent = formatNumber(metrics.totalImpressions);
+            document.getElementById('totalClicks').textContent = formatNumber(metrics.totalClicks);
+            document.getElementById('avgCTR').textContent = metrics.avgCTR + '%';
+            document.getElementById('criticalIssues').textContent = metrics.criticalIssues;
+            document.getElementById('quickWins').textContent = metrics.quickWins;
+
+            document.getElementById('technicalScore').textContent = metrics.scores.technical;
+            document.getElementById('contentScore').textContent = metrics.scores.content;
+            document.getElementById('perfScore').textContent = metrics.scores.performance;
+            document.getElementById('optScore').textContent = metrics.scores.optimization;
+
+            renderKeyInsights(metrics);
+        }
+
+        function renderKeyInsights(metrics) {
+            const insights = [];
+
+            // Critical issues insight
+            if (metrics.criticalIssues > 0) {
+                insights.push({
+                    type: 'critical',
+                    title: 'Critical Pages Need Attention',
+                    description: `${metrics.criticalIssues} halaman memiliki skor di bawah 50 dan membutuhkan perbaikan segera.`,
+                    impact: 'high'
+                });
+            }
+
+            // Quick wins insight
+            if (metrics.quickWins > 0) {
+                insights.push({
+                    type: 'opportunity',
+                    title: 'Quick Win Opportunities',
+                    description: `${metrics.quickWins} halaman memiliki impressions tinggi tapi CTR rendah. Optimasi title dan meta description dapat meningkatkan traffic.`,
+                    impact: 'high'
+                });
+            }
+
+            // Technical score insight
+            if (metrics.scores.technical < 60) {
+                insights.push({
+                    type: 'warning',
+                    title: 'Technical SEO Needs Improvement',
+                    description: 'Skor technical SEO di bawah rata-rata. Periksa indexability, canonical URLs, dan sitemap coverage.',
+                    impact: 'medium'
+                });
+            }
+
+            // Content score insight
+            const thinContent = currentData.filter(p => p.wordCount < 300).length;
+            if (thinContent > 0) {
+                insights.push({
+                    type: 'warning',
+                    title: 'Thin Content Detected',
+                    description: `${thinContent} halaman memiliki konten kurang dari 300 kata. Pertimbangkan untuk menambah konten berkualitas.`,
+                    impact: 'medium'
+                });
+            }
+
+            // Image optimization insight
+            const totalMissingAlt = currentData.reduce((sum, p) => sum + (p.imagesWithoutAlt || 0), 0);
+            if (totalMissingAlt > 0) {
+                insights.push({
+                    type: 'info',
+                    title: 'Image Alt Text Missing',
+                    description: `${totalMissingAlt} gambar tidak memiliki alt text. Tambahkan alt text untuk meningkatkan accessibility dan SEO.`,
+                    impact: 'low'
+                });
+            }
+
+            // Performance insight
+            if (metrics.avgPageSpeed < 60) {
+                insights.push({
+                    type: 'warning',
+                    title: 'Page Speed Optimization Needed',
+                    description: `Rata-rata page speed score adalah ${metrics.avgPageSpeed}. Target minimal 80 untuk pengalaman pengguna yang baik.`,
+                    impact: 'high'
+                });
+            }
+
+            const insightsHtml = insights.map(insight => `
+                <div class="recommendation-card">
+                    <div class="recommendation-header">
+                        <span class="recommendation-title">${getInsightIcon(insight.type)} ${insight.title}</span>
+                        <span class="recommendation-impact ${insight.impact}">${insight.impact.toUpperCase()} IMPACT</span>
+                    </div>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">${insight.description}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('keyInsights').innerHTML = insightsHtml || '<p class="no-data">No critical insights found. Great job!</p>';
+        }
+
+        function getInsightIcon(type) {
+            const icons = {
+                critical: '🚨',
+                warning: '⚠️',
+                opportunity: '💡',
+                info: 'ℹ️',
+                success: '✅'
+            };
+            return icons[type] || '📌';
+        }
+
+        function renderTechnicalSEO() {
+            // Indexability Chart
+            const indexable = currentData.filter(p => p.indexability === 'Indexable').length;
+            const nonIndexable = currentData.length - indexable;
+
+            if (charts.indexability) charts.indexability.destroy();
+            charts.indexability = new Chart(document.getElementById('indexabilityChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Indexable', 'Non-Indexable'],
+                    datasets: [{
+                        data: [indexable, nonIndexable],
+                        backgroundColor: ['#4ECDC4', '#EF4444'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+
+            // Sitemap Chart
+            const inSitemap = currentData.filter(p => p.includedInSitemap === 'Yes').length;
+            const notInSitemap = currentData.length - inSitemap;
+
+            if (charts.sitemap) charts.sitemap.destroy();
+            charts.sitemap = new Chart(document.getElementById('sitemapChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['In Sitemap', 'Not in Sitemap'],
+                    datasets: [{
+                        data: [inSitemap, notInSitemap],
+                        backgroundColor: ['#10B981', '#F59E0B'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+
+            // H1 metrics
+            const multipleH1 = currentData.filter(p => p.numberOfH1s > 1).length;
+            const missingH1 = currentData.filter(p => p.numberOfH1s === 0).length;
+            const canonicalIssues = currentData.filter(p => !p.canonicalUrl || p.canonicalUrl !== p.url).length;
+            const avgSpeed = Math.round(currentData.reduce((sum, p) => sum + (p.pageSpeedScore || 0), 0) / currentData.length);
+
+            document.getElementById('multipleH1s').textContent = multipleH1;
+            document.getElementById('missingH1s').textContent = missingH1;
+            document.getElementById('canonicalIssues').textContent = canonicalIssues;
+            document.getElementById('avgPageSpeed').textContent = avgSpeed;
+
+            // Page Speed Distribution Chart
+            const speedRanges = {
+                'Excellent (80-100)': currentData.filter(p => p.pageSpeedScore >= 80).length,
+                'Good (60-79)': currentData.filter(p => p.pageSpeedScore >= 60 && p.pageSpeedScore < 80).length,
+                'Needs Work (40-59)': currentData.filter(p => p.pageSpeedScore >= 40 && p.pageSpeedScore < 60).length,
+                'Poor (0-39)': currentData.filter(p => p.pageSpeedScore < 40).length
+            };
+
+            if (charts.pageSpeed) charts.pageSpeed.destroy();
+            charts.pageSpeed = new Chart(document.getElementById('pageSpeedChart'), {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(speedRanges),
+                    datasets: [{
+                        label: 'Number of Pages',
+                        data: Object.values(speedRanges),
+                        backgroundColor: ['#10B981', '#4ECDC4', '#F59E0B', '#EF4444'],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+        }
+
+        function renderOnPageSEO() {
+            // Title Analysis
+            const titleAnalysis = {
+                'Optimal (30-60 chars)': currentData.filter(p => {
+                    const len = (p.pageTitle || '').length;
+                    return len >= 30 && len <= 60;
+                }).length,
+                'Too Short (< 30 chars)': currentData.filter(p => {
+                    const len = (p.pageTitle || '').length;
+                    return len > 0 && len < 30;
+                }).length,
+                'Too Long (> 60 chars)': currentData.filter(p => (p.pageTitle || '').length > 60).length,
+                'Missing': currentData.filter(p => !p.pageTitle || p.pageTitle.length === 0).length
+            };
+
+            if (charts.title) charts.title.destroy();
+            charts.title = new Chart(document.getElementById('titleChart'), {
+                type: 'pie',
+                data: {
+                    labels: Object.keys(titleAnalysis),
+                    datasets: [{
+                        data: Object.values(titleAnalysis),
+                        backgroundColor: ['#10B981', '#F59E0B', '#3D6BA8', '#EF4444'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+
+            // Title issues detail
+            const titleIssues = currentData.filter(p => {
+                const len = (p.pageTitle || '').length;
+                return len < 30 || len > 60 || len === 0;
+            });
+
+            if (titleIssues.length > 0) {
+                document.getElementById('titleIssues').innerHTML = `
+                    <div class="issue-details">
+                        <strong>${titleIssues.length} pages with title issues:</strong>
+                        <ul style="margin-top: 10px; padding-left: 20px;">
+                            ${titleIssues.slice(0, 5).map(p => `<li style="margin-bottom: 5px;">${truncateUrl(p.url)} - ${(p.pageTitle || '').length} chars</li>`).join('')}
+                            ${titleIssues.length > 5 ? `<li>... and ${titleIssues.length - 5} more</li>` : ''}
+                        </ul>
+                    </div>
+                `;
+            }
+
+            // Meta Description Analysis
+            const metaAnalysis = {
+                'Optimal (120-160 chars)': currentData.filter(p => {
+                    const len = (p.metaDescription || '').length;
+                    return len >= 120 && len <= 160;
+                }).length,
+                'Too Short (< 120 chars)': currentData.filter(p => {
+                    const len = (p.metaDescription || '').length;
+                    return len > 0 && len < 120;
+                }).length,
+                'Too Long (> 160 chars)': currentData.filter(p => (p.metaDescription || '').length > 160).length,
+                'Missing': currentData.filter(p => !p.metaDescription || p.metaDescription.length === 0).length
+            };
+
+            if (charts.meta) charts.meta.destroy();
+            charts.meta = new Chart(document.getElementById('metaChart'), {
+                type: 'pie',
+                data: {
+                    labels: Object.keys(metaAnalysis),
+                    datasets: [{
+                        data: Object.values(metaAnalysis),
+                        backgroundColor: ['#10B981', '#F59E0B', '#3D6BA8', '#EF4444'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+
+            // Meta issues detail
+            const metaIssues = currentData.filter(p => {
+                const len = (p.metaDescription || '').length;
+                return len < 120 || len > 160 || len === 0;
+            });
+
+            if (metaIssues.length > 0) {
+                document.getElementById('metaIssues').innerHTML = `
+                    <div class="issue-details">
+                        <strong>${metaIssues.length} pages with meta description issues:</strong>
+                        <ul style="margin-top: 10px; padding-left: 20px;">
+                            ${metaIssues.slice(0, 5).map(p => `<li style="margin-bottom: 5px;">${truncateUrl(p.url)} - ${(p.metaDescription || '').length} chars</li>`).join('')}
+                            ${metaIssues.length > 5 ? `<li>... and ${metaIssues.length - 5} more</li>` : ''}
+                        </ul>
+                    </div>
+                `;
+            }
+
+            // Word Count Distribution
+            const wordCountRanges = {
+                'Thin (< 300)': currentData.filter(p => p.wordCount < 300).length,
+                'Short (300-500)': currentData.filter(p => p.wordCount >= 300 && p.wordCount < 500).length,
+                'Medium (500-1000)': currentData.filter(p => p.wordCount >= 500 && p.wordCount < 1000).length,
+                'Good (1000-2000)': currentData.filter(p => p.wordCount >= 1000 && p.wordCount < 2000).length,
+                'Long (2000+)': currentData.filter(p => p.wordCount >= 2000).length
+            };
+
+            if (charts.wordCount) charts.wordCount.destroy();
+            charts.wordCount = new Chart(document.getElementById('wordCountChart'), {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(wordCountRanges),
+                    datasets: [{
+                        label: 'Number of Pages',
+                        data: Object.values(wordCountRanges),
+                        backgroundColor: ['#EF4444', '#F59E0B', '#4ECDC4', '#10B981', '#1E3A5F'],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+
+            // Content metrics
+            const thinContent = currentData.filter(p => p.wordCount < 300).length;
+            const avgWordCount = Math.round(currentData.reduce((sum, p) => sum + (p.wordCount || 0), 0) / currentData.length);
+            const lowTextRatio = currentData.filter(p => p.textToHtmlRatio < 10).length;
+            const goodContent = currentData.filter(p => p.wordCount >= 1000).length;
+
+            document.getElementById('thinContent').textContent = thinContent;
+            document.getElementById('avgWordCount').textContent = avgWordCount;
+            document.getElementById('lowTextRatio').textContent = lowTextRatio;
+            document.getElementById('goodContent').textContent = goodContent;
+        }
+
+        function renderImageOptimization() {
+            const totalMissingAlt = currentData.reduce((sum, p) => sum + (p.imagesWithoutAlt || 0), 0);
+            const pagesWithMissingAlt = currentData.filter(p => p.imagesWithoutAlt > 0).length;
+
+            document.getElementById('totalMissingAlt').textContent = totalMissingAlt;
+            document.getElementById('pagesWithMissingAlt').textContent = pagesWithMissingAlt;
+
+            // Top pages with missing alt
+            const sortedByAlt = [...currentData]
+                .filter(p => p.imagesWithoutAlt > 0)
+                .sort((a, b) => b.imagesWithoutAlt - a.imagesWithoutAlt)
+                .slice(0, 10);
+
+            document.getElementById('missingAltBody').innerHTML = sortedByAlt.map(page => `
+                <tr>
+                    <td class="url-cell"><a href="${page.url}" target="_blank">${truncateUrl(page.url)}</a></td>
+                    <td><strong>${page.imagesWithoutAlt}</strong></td>
+                    <td><span class="score-badge ${page.imagesWithoutAlt > 10 ? 'critical' : page.imagesWithoutAlt > 5 ? 'warning' : 'good'}">
+                        ${page.imagesWithoutAlt > 10 ? 'High' : page.imagesWithoutAlt > 5 ? 'Medium' : 'Low'}
+                    </span></td>
+                </tr>
+            `).join('');
+
+            // Recommendations
+            document.getElementById('imageRecommendations').innerHTML = `
+                <div class="recommendation-card">
+                    <div class="recommendation-header">
+                        <span class="recommendation-title">🎯 Add Descriptive Alt Text</span>
+                        <span class="recommendation-impact high">HIGH IMPACT</span>
+                    </div>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                        Tambahkan alt text yang deskriptif pada ${totalMissingAlt} gambar. Alt text membantu:
+                        <ul style="margin-top: 10px; padding-left: 20px;">
+                            <li>Meningkatkan accessibility untuk screen readers</li>
+                            <li>Memberikan konteks pada search engines</li>
+                            <li>Muncul di Google Images search</li>
+                        </ul>
+                    </p>
+                </div>
+                <div class="recommendation-card">
+                    <div class="recommendation-header">
+                        <span class="recommendation-title">📝 Best Practices untuk Alt Text</span>
+                        <span class="recommendation-impact medium">MEDIUM IMPACT</span>
+                    </div>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                        <ul style="padding-left: 20px;">
+                            <li>Gunakan deskripsi yang jelas dan spesifik</li>
+                            <li>Sertakan keyword yang relevan secara natural</li>
+                            <li>Hindari "image of" atau "picture of"</li>
+                            <li>Maksimal 125 karakter</li>
+                        </ul>
+                    </p>
+                </div>
+            `;
+        }
+
+        function renderPerformanceMetrics() {
+            // Top performing pages
+            const topPages = [...currentData]
+                .sort((a, b) => (b.gscClicks || 0) - (a.gscClicks || 0))
+                .slice(0, 10);
+
+            document.getElementById('topPagesBody').innerHTML = topPages.map(page => `
+                <tr>
+                    <td class="url-cell"><a href="${page.url}" target="_blank">${truncateUrl(page.url)}</a></td>
+                    <td><strong>${formatNumber(page.gscClicks || 0)}</strong></td>
+                    <td>${formatNumber(page.gscImpressions || 0)}</td>
+                    <td>${(page.gscCTR || 0).toFixed(2)}%</td>
+                    <td>${(page.gscAvgPosition || 0).toFixed(1)}</td>
+                </tr>
+            `).join('');
+
+            // Underperforming pages
+            const underperforming = [...currentData]
+                .filter(p => p.gscImpressions > 500 && p.gscCTR < 2)
+                .sort((a, b) => (b.gscImpressions || 0) - (a.gscImpressions || 0))
+                .slice(0, 10);
+
+            document.getElementById('underperformingBody').innerHTML = underperforming.map(page => {
+                let issue = 'Low CTR';
+                if (page.gscAvgPosition > 20) issue = 'Poor ranking position';
+                else if ((page.pageTitle || '').length < 30) issue = 'Title too short';
+                else if (!page.metaDescription) issue = 'Missing meta description';
+
+                return `
+                    <tr>
+                        <td class="url-cell"><a href="${page.url}" target="_blank">${truncateUrl(page.url)}</a></td>
+                        <td>${formatNumber(page.gscImpressions || 0)}</td>
+                        <td><span class="score-badge critical">${(page.gscCTR || 0).toFixed(2)}%</span></td>
+                        <td><span class="issue-tag performance">${issue}</span></td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Position Distribution Chart
+            const positionRanges = {
+                'Top 3 (1-3)': currentData.filter(p => p.gscAvgPosition > 0 && p.gscAvgPosition <= 3).length,
+                'Page 1 (4-10)': currentData.filter(p => p.gscAvgPosition > 3 && p.gscAvgPosition <= 10).length,
+                'Page 2 (11-20)': currentData.filter(p => p.gscAvgPosition > 10 && p.gscAvgPosition <= 20).length,
+                'Page 3+ (21+)': currentData.filter(p => p.gscAvgPosition > 20).length,
+                'Not Ranking': currentData.filter(p => !p.gscAvgPosition || p.gscAvgPosition === 0).length
+            };
+
+            if (charts.position) charts.position.destroy();
+            charts.position = new Chart(document.getElementById('positionChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(positionRanges),
+                    datasets: [{
+                        data: Object.values(positionRanges),
+                        backgroundColor: ['#10B981', '#4ECDC4', '#F59E0B', '#EF4444', '#94A3B8'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+
+            // Opportunity Matrix (Scatter Chart)
+            const opportunityData = currentData
+                .filter(p => p.gscImpressions > 0)
+                .map(p => ({
+                    x: p.gscImpressions,
+                    y: p.gscCTR,
+                    label: truncateUrl(p.url)
+                }));
+
+            if (charts.opportunity) charts.opportunity.destroy();
+            charts.opportunity = new Chart(document.getElementById('opportunityChart'), {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'Pages',
+                        data: opportunityData,
+                        backgroundColor: '#4ECDC4',
+                        pointRadius: 8,
+                        pointHoverRadius: 12
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.raw.label}: ${context.raw.x} impressions, ${context.raw.y.toFixed(2)}% CTR`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: { display: true, text: 'Impressions' },
+                            type: 'logarithmic'
+                        },
+                        y: {
+                            title: { display: true, text: 'CTR (%)' },
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderActionItems() {
+            actionItems = generateActionItems();
+
+            const priorities = {
+                critical: actionItems.filter(i => i.priority === 'critical'),
+                high: actionItems.filter(i => i.priority === 'high'),
+                medium: actionItems.filter(i => i.priority === 'medium'),
+                low: actionItems.filter(i => i.priority === 'low')
+            };
+
+            const priorityLabels = {
+                critical: { title: '🚨 Critical', subtitle: 'Fix immediately' },
+                high: { title: '⚠️ High Priority', subtitle: 'Fix in 1-2 weeks' },
+                medium: { title: '📋 Medium Priority', subtitle: 'Fix in 1 month' },
+                low: { title: '💡 Low Priority', subtitle: 'Nice to have' }
+            };
+
+            document.getElementById('priorityGrid').innerHTML = Object.entries(priorities).map(([priority, items]) => `
+                <div class="priority-card ${priority}">
+                    <div class="priority-header">
+                        <div>
+                            <div class="priority-title">${priorityLabels[priority].title}</div>
+                            <small style="color: var(--text-secondary);">${priorityLabels[priority].subtitle}</small>
+                        </div>
+                        <span class="priority-count">${items.length}</span>
+                    </div>
+                    <ul class="priority-list">
+                        ${items.map((item, idx) => `
+                            <li class="priority-item ${item.completed ? 'completed' : ''}" onclick="toggleActionItem('${priority}', ${idx})">
+                                <input type="checkbox" ${item.completed ? 'checked' : ''} onclick="event.stopPropagation(); toggleActionItem('${priority}', ${idx})">
+                                <div>
+                                    <div>${item.title}</div>
+                                    <small style="color: var(--text-secondary);">${item.pages ? item.pages + ' pages affected' : ''}</small>
+                                </div>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `).join('');
+        }
+
+        function generateActionItems() {
+            const items = [];
+
+            // Critical items
+            const criticalPages = currentData.filter(p => p.score < 50);
+            if (criticalPages.length > 0) {
+                items.push({
+                    priority: 'critical',
+                    title: 'Fix pages with critical SEO score',
+                    pages: criticalPages.length,
+                    completed: false
+                });
+            }
+
+            const missingH1 = currentData.filter(p => p.numberOfH1s === 0);
+            if (missingH1.length > 0) {
+                items.push({
+                    priority: 'critical',
+                    title: 'Add H1 tags to pages missing them',
+                    pages: missingH1.length,
+                    completed: false
+                });
+            }
+
+            const nonIndexable = currentData.filter(p => p.indexability !== 'Indexable' && p.gscImpressions > 0);
+            if (nonIndexable.length > 0) {
+                items.push({
+                    priority: 'critical',
+                    title: 'Fix indexability issues on important pages',
+                    pages: nonIndexable.length,
+                    completed: false
+                });
+            }
+
+            // High priority items
+            const missingMeta = currentData.filter(p => !p.metaDescription);
+            if (missingMeta.length > 0) {
+                items.push({
+                    priority: 'high',
+                    title: 'Add missing meta descriptions',
+                    pages: missingMeta.length,
+                    completed: false
+                });
+            }
+
+            const lowSpeed = currentData.filter(p => p.pageSpeedScore < 50);
+            if (lowSpeed.length > 0) {
+                items.push({
+                    priority: 'high',
+                    title: 'Improve page speed on slow pages',
+                    pages: lowSpeed.length,
+                    completed: false
+                });
+            }
+
+            const notInSitemap = currentData.filter(p => p.includedInSitemap !== 'Yes' && p.indexability === 'Indexable');
+            if (notInSitemap.length > 0) {
+                items.push({
+                    priority: 'high',
+                    title: 'Add indexable pages to sitemap',
+                    pages: notInSitemap.length,
+                    completed: false
+                });
+            }
+
+            // Medium priority items
+            const thinContent = currentData.filter(p => p.wordCount < 300);
+            if (thinContent.length > 0) {
+                items.push({
+                    priority: 'medium',
+                    title: 'Expand thin content pages',
+                    pages: thinContent.length,
+                    completed: false
+                });
+            }
+
+            const shortTitles = currentData.filter(p => (p.pageTitle || '').length < 30 && p.pageTitle);
+            if (shortTitles.length > 0) {
+                items.push({
+                    priority: 'medium',
+                    title: 'Optimize short page titles',
+                    pages: shortTitles.length,
+                    completed: false
+                });
+            }
+
+            const multipleH1 = currentData.filter(p => p.numberOfH1s > 1);
+            if (multipleH1.length > 0) {
+                items.push({
+                    priority: 'medium',
+                    title: 'Fix pages with multiple H1 tags',
+                    pages: multipleH1.length,
+                    completed: false
+                });
+            }
+
+            // Low priority items
+            const missingAlt = currentData.filter(p => p.imagesWithoutAlt > 0);
+            if (missingAlt.length > 0) {
+                items.push({
+                    priority: 'low',
+                    title: 'Add alt text to images',
+                    pages: missingAlt.length,
+                    completed: false
+                });
+            }
+
+            const longTitles = currentData.filter(p => (p.pageTitle || '').length > 60);
+            if (longTitles.length > 0) {
+                items.push({
+                    priority: 'low',
+                    title: 'Shorten overly long page titles',
+                    pages: longTitles.length,
+                    completed: false
+                });
+            }
+
+            const canonicalIssues = currentData.filter(p => p.canonicalUrl && p.canonicalUrl !== p.url);
+            if (canonicalIssues.length > 0) {
+                items.push({
+                    priority: 'low',
+                    title: 'Review canonical URL configurations',
+                    pages: canonicalIssues.length,
+                    completed: false
+                });
+            }
+
+            return items;
+        }
+
+        function toggleActionItem(priority, index) {
+            const items = actionItems.filter(i => i.priority === priority);
+            if (items[index]) {
+                items[index].completed = !items[index].completed;
+                renderActionItems();
+                saveProgress();
+            }
+        }
+
+        function renderPagesTable() {
+            let filteredData = [...currentData];
+
+            // Apply filters
+            const scoreFilter = document.getElementById('scoreFilter').value;
+            const searchFilter = document.getElementById('searchFilter').value.toLowerCase();
+            const indexFilter = document.getElementById('indexFilter').value;
+
+            if (scoreFilter === 'critical') {
+                filteredData = filteredData.filter(p => p.score < 50);
+            } else if (scoreFilter === 'warning') {
+                filteredData = filteredData.filter(p => p.score >= 50 && p.score <= 75);
+            } else if (scoreFilter === 'good') {
+                filteredData = filteredData.filter(p => p.score > 75);
+            }
+
+            if (searchFilter) {
+                filteredData = filteredData.filter(p => p.url.toLowerCase().includes(searchFilter));
+            }
+
+            if (indexFilter === 'indexable') {
+                filteredData = filteredData.filter(p => p.indexability === 'Indexable');
+            } else if (indexFilter === 'non-indexable') {
+                filteredData = filteredData.filter(p => p.indexability !== 'Indexable');
+            }
+
+            // Sort
+            filteredData.sort((a, b) => {
+                let aVal = a[sortColumn];
+                let bVal = b[sortColumn];
+
+                if (typeof aVal === 'string') {
+                    aVal = aVal.toLowerCase();
+                    bVal = bVal.toLowerCase();
+                }
+
+                if (sortDirection === 'asc') {
+                    return aVal > bVal ? 1 : -1;
+                } else {
+                    return aVal < bVal ? 1 : -1;
+                }
+            });
+
+            // Pagination
+            const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+            const startIdx = (currentPage - 1) * itemsPerPage;
+            const paginatedData = filteredData.slice(startIdx, startIdx + itemsPerPage);
+
+            document.getElementById('pagesBody').innerHTML = paginatedData.map(page => {
+                const scoreClass = page.score < 50 ? 'critical' : page.score <= 75 ? 'warning' : 'good';
+                const issues = getPageIssues(page);
+
+                return `
+                    <tr>
+                        <td class="url-cell"><a href="${page.url}" target="_blank">${truncateUrl(page.url)}</a></td>
+                        <td><span class="score-badge ${scoreClass}">${page.score}</span></td>
+                        <td>${page.pageSpeedScore || '-'}</td>
+                        <td>${page.wordCount || '-'}</td>
+                        <td>${formatNumber(page.gscClicks || 0)}</td>
+                        <td>${formatNumber(page.gscImpressions || 0)}</td>
+                        <td>
+                            ${issues.map(i => `<span class="issue-tag ${i.type}">${i.label}</span>`).join('')}
+                        </td>
+                        <td>
+                            <button class="expand-btn" onclick="showPageDetails('${encodeURIComponent(page.url)}')">🔍</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Render pagination
+            renderPagination(totalPages);
+        }
+
+        function getPageIssues(page) {
+            const issues = [];
+
+            if (page.numberOfH1s === 0) issues.push({ type: 'technical', label: 'No H1' });
+            if (page.numberOfH1s > 1) issues.push({ type: 'technical', label: 'Multiple H1' });
+            if (!page.metaDescription) issues.push({ type: 'content', label: 'No Meta' });
+            if (page.wordCount < 300) issues.push({ type: 'content', label: 'Thin' });
+            if (page.pageSpeedScore < 50) issues.push({ type: 'performance', label: 'Slow' });
+            if (page.imagesWithoutAlt > 5) issues.push({ type: 'technical', label: 'Alt Text' });
+
+            return issues.slice(0, 3); // Limit to 3 issues
+        }
+
+        function renderPagination(totalPages) {
+            if (totalPages <= 1) {
+                document.getElementById('pagination').innerHTML = '';
+                return;
+            }
+
+            let html = '';
+
+            if (currentPage > 1) {
+                html += `<button class="export-btn" onclick="goToPage(${currentPage - 1})">← Prev</button>`;
+            }
+
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === currentPage) {
+                    html += `<button class="export-btn" style="background: var(--primary); color: white;">${i}</button>`;
+                } else if (i === 1 || i === totalPages || (i >= currentPage - 2 && i <= currentPage + 2)) {
+                    html += `<button class="export-btn" onclick="goToPage(${i})">${i}</button>`;
+                } else if (i === currentPage - 3 || i === currentPage + 3) {
+                    html += `<span style="padding: 10px;">...</span>`;
+                }
+            }
+
+            if (currentPage < totalPages) {
+                html += `<button class="export-btn" onclick="goToPage(${currentPage + 1})">Next →</button>`;
+            }
+
+            document.getElementById('pagination').innerHTML = html;
+        }
+
+        function goToPage(page) {
+            currentPage = page;
+            renderPagesTable();
+        }
+
+        function filterPages() {
+            currentPage = 1;
+            renderPagesTable();
+        }
+
+        function sortTable(column) {
+            if (sortColumn === column) {
+                sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+            } else {
+                sortColumn = column;
+                sortDirection = 'desc';
+            }
+            renderPagesTable();
+        }
+
+        function showPageDetails(encodedUrl) {
+            const url = decodeURIComponent(encodedUrl);
+            const page = currentData.find(p => p.url === url);
+            if (!page) return;
+
+            const scores = calculateCustomScore(page);
+
+            alert(`
+Page Details: ${page.url}
+
+Overall Score: ${page.score}
+- Technical: ${scores.technical}
+- Content: ${scores.content}
+- Performance: ${scores.performance}
+- Optimization: ${scores.optimization}
+
+Title: ${page.pageTitle || 'Missing'}
+Meta Description: ${page.metaDescription || 'Missing'}
+Word Count: ${page.wordCount}
+Page Speed: ${page.pageSpeedScore}
+H1 Count: ${page.numberOfH1s}
+Images without Alt: ${page.imagesWithoutAlt}
+
+GSC Metrics:
+- Impressions: ${page.gscImpressions}
+- Clicks: ${page.gscClicks}
+- CTR: ${page.gscCTR}%
+- Avg Position: ${page.gscAvgPosition}
+            `);
+        }
+
+        // ============================================
+        // COMPARISON FUNCTIONALITY
+        // ============================================
+        function populateComparisonSelects() {
+            const options = currentData.map(p => `<option value="${p.url}">${truncateUrl(p.url)}</option>`).join('');
+            document.getElementById('comparePage1').innerHTML = '<option value="">Select a page...</option>' + options;
+            document.getElementById('comparePage2').innerHTML = '<option value="">Select a page...</option>' + options;
+        }
+
+        function updateComparison() {
+            const url1 = document.getElementById('comparePage1').value;
+            const url2 = document.getElementById('comparePage2').value;
+
+            const page1 = currentData.find(p => p.url === url1);
+            const page2 = currentData.find(p => p.url === url2);
+
+            document.getElementById('compare1').innerHTML = page1 ? renderComparisonCard(page1) : `
+                <div class="no-data">
+                    <div class="no-data-icon">📄</div>
+                    <p>Select a page to compare</p>
+                </div>
+            `;
+
+            document.getElementById('compare2').innerHTML = page2 ? renderComparisonCard(page2) : `
+                <div class="no-data">
+                    <div class="no-data-icon">📄</div>
+                    <p>Select a page to compare</p>
+                </div>
+            `;
+        }
+
+        function renderComparisonCard(page) {
+            const scores = calculateCustomScore(page);
+            const scoreClass = page.score < 50 ? 'critical' : page.score <= 75 ? 'warning' : 'good';
+
+            return `
+                <h3 style="margin-bottom: 15px; word-break: break-all;">${page.url}</h3>
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <span class="score-badge ${scoreClass}" style="font-size: 2rem; padding: 15px 30px;">${page.score}</span>
+                </div>
+
+                <div class="score-breakdown" style="margin-bottom: 20px;">
+                    <div class="score-breakdown-item">
+                        <div class="score-breakdown-value">${scores.technical}</div>
+                        <div class="score-breakdown-label">Technical</div>
+                    </div>
+                    <div class="score-breakdown-item">
+                        <div class="score-breakdown-value">${scores.content}</div>
+                        <div class="score-breakdown-label">Content</div>
+                    </div>
+                    <div class="score-breakdown-item">
+                        <div class="score-breakdown-value">${scores.performance}</div>
+                        <div class="score-breakdown-label">Performance</div>
+                    </div>
+                    <div class="score-breakdown-item">
+                        <div class="score-breakdown-value">${scores.optimization}</div>
+                        <div class="score-breakdown-label">Optimization</div>
+                    </div>
+                </div>
+
+                <table style="width: 100%;">
+                    <tr><td>Page Speed</td><td><strong>${page.pageSpeedScore}</strong></td></tr>
+                    <tr><td>Word Count</td><td><strong>${page.wordCount}</strong></td></tr>
+                    <tr><td>H1 Count</td><td><strong>${page.numberOfH1s}</strong></td></tr>
+                    <tr><td>Missing Alt</td><td><strong>${page.imagesWithoutAlt}</strong></td></tr>
+                    <tr><td>Impressions</td><td><strong>${formatNumber(page.gscImpressions)}</strong></td></tr>
+                    <tr><td>Clicks</td><td><strong>${formatNumber(page.gscClicks)}</strong></td></tr>
+                    <tr><td>CTR</td><td><strong>${page.gscCTR}%</strong></td></tr>
+                    <tr><td>Avg Position</td><td><strong>${page.gscAvgPosition}</strong></td></tr>
+                </table>
+            `;
+        }
+
+        // ============================================
+        // NAVIGATION
+        // ============================================
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // ============================================
+        // THEME TOGGLE
+        // ============================================
+        function toggleTheme() {
+            const body = document.body;
+            const isDark = body.getAttribute('data-theme') === 'dark';
+            body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            document.querySelector('.theme-toggle').textContent = isDark ? '🌙' : '☀️';
+            localStorage.setItem('theme', isDark ? 'light' : 'dark');
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.body.setAttribute('data-theme', 'dark');
+            document.querySelector('.theme-toggle').textContent = '☀️';
+        }
+
+        // ============================================
+        // EXPORT FUNCTIONALITY
+        // ============================================
+        function exportToPDF(sectionId) {
+            const element = document.getElementById(sectionId);
+            const opt = {
+                margin: 10,
+                filename: `creativism_seo_audit_${sectionId}_${new Date().toISOString().split('T')[0]}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            html2pdf().set(opt).from(element).save();
+        }
+
+        function exportToCSV() {
+            const headers = ['URL', 'Score', 'Page Speed', 'Word Count', 'H1 Count', 'Missing Alt', 'Impressions', 'Clicks', 'CTR', 'Avg Position'];
+            const rows = currentData.map(p => [
+                p.url,
+                p.score,
+                p.pageSpeedScore,
+                p.wordCount,
+                p.numberOfH1s,
+                p.imagesWithoutAlt,
+                p.gscImpressions,
+                p.gscClicks,
+                p.gscCTR,
+                p.gscAvgPosition
+            ]);
+
+            let csv = headers.join(',') + '\n';
+            rows.forEach(row => {
+                csv += row.map(val => `"${val}"`).join(',') + '\n';
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `creativism_seo_audit_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+        }
+
+        // ============================================
+        // PROGRESS SAVING
+        // ============================================
+        function saveProgress() {
+            localStorage.setItem('seoAuditProgress', JSON.stringify(actionItems));
+        }
+
+        function loadSavedProgress() {
+            const saved = localStorage.getItem('seoAuditProgress');
+            if (saved) {
+                const savedItems = JSON.parse(saved);
+                actionItems.forEach((item, idx) => {
+                    const savedItem = savedItems.find(s => s.title === item.title);
+                    if (savedItem) {
+                        item.completed = savedItem.completed;
+                    }
+                });
+            }
+        }
+
+        // ============================================
+        // UTILITY FUNCTIONS
+        // ============================================
+        function formatNumber(num) {
+            if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+            if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+            return num.toString();
+        }
+
+        function truncateUrl(url) {
+            if (!url) return '';
+            const maxLen = 50;
+            if (url.length <= maxLen) return url;
+            return url.substring(0, maxLen) + '...';
+        }
+    </script>
+</body>
+</html>
